@@ -1,0 +1,158 @@
+// Everything the site shows about projects and contracts lives here. Edit this file to add or change entries.
+//
+// WORK entries
+//   id:    short unique name. Also used for the optional image:
+//            shots/<id>.jpg             one tall full-page capture of the site; the screen scrolls through it
+//   shot:  true when that capture exists (shots: '<name>' uses another file; add the extension if it is not .jpg)
+//   brief: for work that is not a public site: figures and a two-column diagram drawn on the screen
+//          (many: [...] names the items in the first column; without it they are numbered from the first figure)
+//   cat:   portals | platforms | analysis | servicenow
+//   via:   'st' = through an outsourcing contract (the contract partner and its clients are not named), 'team' = a founder's earlier role at another company
+//   who:   'ak' | 'mm', the founder who did the work
+//   logo:  kept null: entity logos are not shown without the entity's permission
+//   Keep to what is public: no figures or internal details that the entity has not published.
+//   url:   public link, or null
+//   en/ar: [client name, one-line summary, [highlights...]]
+const WORK = [
+  { id: 'hrdf', shot: true, shots: 'hrdf.webp', logo: null, who: 'ak', cat: 'portals', via: 'team', url: 'https://www.hrdf.org.sa',
+    en: ['Human Resources Development Fund', 'Development work on the public portal of the national fund.',
+      ['Built for heavy traffic', 'System design, deployment and support after launch']],
+    ar: ['صندوق تنمية الموارد البشرية (هدف)', 'أعمال تطوير في البوابة العامة للصندوق.',
+      ['مبنية لتحمل ضغط الزيارات المرتفع', 'تصميم النظام والنشر والدعم بعد الإطلاق']] },
+  { id: 'vision2030', shot: true, logo: null, who: 'ak', cat: 'portals', via: 'team', url: 'https://www.vision2030.gov.sa',
+    en: ['Vision 2030', 'Development work on the public portal of the Kingdom\'s national vision.',
+      ['Built to Digital Government Authority standards', 'Public-facing portal']],
+    ar: ['رؤية السعودية 2030', 'أعمال تطوير في البوابة العامة لرؤية المملكة.',
+      ['مبنية وفق معايير هيئة الحكومة الرقمية', 'بوابة موجهة للعموم']] },
+  { id: 'redsea', shot: true, shots: 'redsea.webp', logo: null, who: 'ak', cat: 'portals', via: 'team', url: 'https://redseasustainability.gov.sa',
+    en: ['Red Sea Sustainability', 'Development of a public portal presenting sustainability work on the Red Sea.',
+      ['Built to Digital Government Authority standards', 'Public-facing portal']],
+    ar: ['استدامة البحر الأحمر', 'تطوير بوابة عامة تعرض أعمال الاستدامة في البحر الأحمر.',
+      ['مبنية وفق معايير هيئة الحكومة الرقمية', 'بوابة موجهة للعموم']] },
+  { id: 'zatca', logo: null, who: 'ak', cat: 'portals', via: 'team', url: null,
+    brief: {
+      en: { stats: [['1', 'conference application'], ['4', 'areas of work']],
+            before: 'Areas of work', many: ['User management', 'Single sign-on', 'Attendee passes', 'Data migration and database'],
+            after: 'The attendee journey',
+            steps: ['Register', 'Sign in', 'Receive a pass', 'Attend the conference'], note: 'Simplified diagram of the application.' },
+      ar: { stats: [['1', 'تطبيق للمؤتمر'], ['4', 'مجالات عمل']],
+            before: 'مجالات العمل', many: ['إدارة المستخدمين', 'الدخول الموحد', 'بطاقات الحضور', 'ترحيل البيانات وقاعدة البيانات'],
+            after: 'رحلة الحاضر',
+            steps: ['التسجيل', 'تسجيل الدخول', 'استلام البطاقة', 'حضور المؤتمر'], note: 'مخطط مبسط للتطبيق.' },
+    },
+    en: ['ZATCA Conference', 'Development work on the web application for the Zakat, Tax and Customs Authority conference.',
+      ['User management and single sign-on', 'Passes for attendees', 'Data migration and database design']],
+    ar: ['مؤتمر هيئة الزكاة والضريبة والجمارك', 'أعمال تطوير في تطبيق الويب الخاص بمؤتمر هيئة الزكاة والضريبة والجمارك.',
+      ['إدارة المستخدمين والدخول الموحد', 'بطاقات للحضور', 'ترحيل البيانات وتصميم قاعدة البيانات']] },
+  { id: 'mygov', logo: null, who: 'ak', cat: 'portals', via: 'st', url: null,
+    brief: {
+      en: { stats: [['1', 'national portal'], ['1', 'interface workstream']],
+            before: 'Our part', many: ['Front-end interface development'],
+            after: 'How the work ran',
+            steps: ['Approved designs received', 'Interface components built', 'Pages assembled', 'Reviewed and released'], note: 'Simplified diagram. The entity is named on request, with its consent.' },
+      ar: { stats: [['1', 'بوابة وطنية'], ['1', 'مسار عمل للواجهات']],
+            before: 'دورنا', many: ['تطوير واجهات المستخدم'],
+            after: 'كيف سار العمل',
+            steps: ['استلام التصاميم المعتمدة', 'بناء مكونات الواجهة', 'تجميع الصفحات', 'المراجعة والإطلاق'], note: 'مخطط مبسط. يُذكر اسم الجهة عند الطلب وبموافقتها.' },
+    },
+    en: ['A national e-services portal', 'Interface work on a national e-services portal.',
+      ['Front-end interface development', 'Delivered through an outsourcing contract']],
+    ar: ['بوابة وطنية للخدمات الإلكترونية', 'أعمال واجهات المستخدم في بوابة وطنية للخدمات الإلكترونية.',
+      ['تطوير واجهات المستخدم', 'نُفذ ضمن عقد إسناد']] },
+  { id: 'dga-platform', logo: null, who: 'ak', cat: 'portals', via: 'st', url: null,
+    brief: {
+      en: { stats: [['4', 'delivery stages'], ['1', 'working demo']],
+            before: 'Where it started', many: ['The first requirements document'],
+            after: 'How our team delivered it',
+            steps: ['Requirements analysis', 'AI-assisted development', 'Automated testing', 'Working end-to-end demo'], note: 'Simplified diagram of the project our team led.' },
+      ar: { stats: [['4', 'مراحل تنفيذ'], ['1', 'نموذج عملي']],
+            before: 'نقطة البداية', many: ['وثيقة المتطلبات الأولى'],
+            after: 'كيف نفذه فريقنا',
+            steps: ['تحليل المتطلبات', 'تطوير مدعوم بالذكاء الاصطناعي', 'اختبارات آلية', 'نموذج عملي متكامل'], note: 'مخطط مبسط للمشروع الذي قاده فريقنا.' },
+    },
+    en: ['A government authority portal', 'A portal project led by our team from the first requirements document to a working demo.',
+      ['Led the project end to end', 'Requirements analysis through to a working end-to-end demo', 'Delivered with AI-assisted development and automated testing']],
+    ar: ['بوابة لهيئة حكومية', 'مشروع بوابة قاده فريقنا من وثيقة المتطلبات الأولى حتى نموذج عملي.',
+      ['قيادة المشروع من البداية إلى النهاية', 'من تحليل المتطلبات حتى نموذج عملي متكامل', 'تنفيذ بتطوير مدعوم بالذكاء الاصطناعي واختبارات آلية']] },
+  { id: 'imo', logo: null, who: 'ak', cat: 'platforms', via: 'st', url: null,
+    brief: {
+      en: { stats: [['3', 'applications'], ['1', 'shared design system']],
+            before: 'Three mission-critical applications', after: 'What ties them together',
+            steps: ['Shared component library', 'One design system', 'Real-time updates between them'], note: 'Simplified diagram of the three applications.' },
+      ar: { stats: [['3', 'تطبيقات'], ['1', 'نظام تصميم مشترك']],
+            before: 'ثلاثة تطبيقات حيوية', after: 'ما يربط بينها',
+            steps: ['مكتبة مكونات مشتركة', 'نظام تصميم واحد', 'تحديثات لحظية بينها'], note: 'مخطط مبسط للتطبيقات الثلاثة.' },
+    },
+    en: ['Initiative management applications', 'Three mission-critical applications for tracking and managing initiatives.',
+      ['Technical lead on one of the three applications', 'Real-time updates across the applications', 'A shared component library and design system']],
+    ar: ['تطبيقات إدارة المبادرات', 'ثلاثة تطبيقات حيوية لمتابعة المبادرات وإدارتها.',
+      ['قيادة تقنية لأحد التطبيقات الثلاثة', 'تحديثات لحظية بين التطبيقات', 'مكتبة مكونات ونظام تصميم مشترك']] },
+  { id: 'dga-framework', logo: null, who: 'mm', cat: 'analysis', via: 'team', url: 'https://dga.gov.sa/ar',
+    brief: {
+      en: { stats: [['1', 'assessment framework'], ['4', 'steps']],
+            before: 'What the framework covers', many: ['Government entities', 'Performance indicators', 'Supporting evidence'],
+            after: 'How an entity is assessed',
+            steps: ['Measure each indicator', 'Link it to its evidence', 'Assess the entity', 'Executive report'], note: 'Simplified, general diagram of a performance assessment framework.' },
+      ar: { stats: [['1', 'إطار تقييم'], ['4', 'خطوات']],
+            before: 'ما يغطيه الإطار', many: ['الجهات الحكومية', 'مؤشرات الأداء', 'الأدلة الداعمة'],
+            after: 'كيف تُقيَّم الجهة',
+            steps: ['قياس كل مؤشر', 'ربطه بأدلته', 'تقييم الجهة', 'التقرير التنفيذي'], note: 'مخطط عام مبسط لإطار تقييم أداء.' },
+    },
+    en: ['Digital Government Authority', 'Business analysis on a performance assessment framework for government entities.',
+      ['Indicators linked to supporting evidence', 'Feeds executive reporting']],
+    ar: ['هيئة الحكومة الرقمية', 'تحليل أعمال في إطار لتقييم أداء الجهات الحكومية.',
+      ['مؤشرات مرتبطة بأدلتها', 'يغذي التقارير التنفيذية']] },
+  { id: 'tourism', logo: null, who: 'mm', cat: 'analysis', via: 'team', url: 'https://mt.gov.sa',
+    brief: {
+      en: { stats: [['1', 'common workflow'], ['4', 'steps']],
+            before: 'Before: a separate process for each licence', many: ['Licence type', 'Licence type', 'Licence type', 'Licence type'],
+            after: 'After: one workflow for every licence',
+            steps: ['Application', 'Review', 'Payment', 'Licence issued'], note: 'Simplified, general diagram of a common licensing workflow.' },
+      ar: { stats: [['1', 'مسار عمل موحد'], ['4', 'خطوات']],
+            before: 'قبل: إجراء مستقل لكل ترخيص', many: ['نوع ترخيص', 'نوع ترخيص', 'نوع ترخيص', 'نوع ترخيص'],
+            after: 'بعد: مسار واحد لجميع التراخيص',
+            steps: ['تقديم الطلب', 'المراجعة', 'السداد', 'إصدار الترخيص'], note: 'مخطط عام مبسط لمسار ترخيص موحد.' },
+    },
+    en: ['Ministry of Tourism', 'Business analysis for one common licensing workflow in place of a separate process for each licence.',
+      ['Several licence types on one workflow', 'Requirements agreed with the service owners']],
+    ar: ['وزارة السياحة', 'تحليل أعمال لمسار ترخيص موحد بدلًا من إجراء مستقل لكل ترخيص.',
+      ['عدة أنواع من التراخيص في مسار واحد', 'متطلبات متفق عليها مع ملّاك الخدمات']] },
+  { id: 'local-content', logo: null, who: 'mm', cat: 'analysis', via: 'team', url: null,
+    brief: {
+      en: { stats: [['1', 'compliance model'], ['4', 'steps']],
+            before: 'What goes in', many: ['Contract requirements', 'Supporting evidence'],
+            after: 'The compliance check',
+            steps: ['Collect the evidence', 'Map it to the requirements', 'Check compliance', 'Report the result'], note: 'Simplified, general diagram of a compliance check.' },
+      ar: { stats: [['1', 'نموذج امتثال'], ['4', 'خطوات']],
+            before: 'المدخلات', many: ['متطلبات العقد', 'الأدلة الداعمة'],
+            after: 'فحص الامتثال',
+            steps: ['جمع الأدلة', 'ربطها بالمتطلبات', 'فحص الامتثال', 'رفع النتيجة'], note: 'مخطط عام مبسط لفحص امتثال.' },
+    },
+    en: ['Local-content compliance', 'Business analysis for compliance checks on large government contracts.',
+      ['Evidence mapped to requirements', 'Results reported to decision makers']],
+    ar: ['امتثال المحتوى المحلي', 'تحليل أعمال لفحوصات امتثال في العقود الحكومية الكبيرة.',
+      ['أدلة مرتبطة بالمتطلبات', 'نتائج تُرفع لأصحاب القرار']] },
+  { id: 'gosi', logo: null, who: 'mm', cat: 'servicenow', via: 'team', url: 'https://www.gosi.gov.sa',
+    brief: {
+      en: { stats: [['2', 'languages'], ['5', 'workshop outputs']],
+            before: 'Who took part', many: ['Service owners', 'Business users'],
+            after: 'What the workshops produced',
+            steps: ['Agreed scope', 'Approval authority', 'User stories', 'Acceptance criteria', 'Acceptance testing support'], note: 'General summary of ServiceNow requirements workshops.' },
+      ar: { stats: [['2', 'لغتان'], ['5', 'مخرجات للورش']],
+            before: 'المشاركون', many: ['ملّاك الخدمات', 'مستخدمو الأعمال'],
+            after: 'مخرجات ورش العمل',
+            steps: ['نطاق متفق عليه', 'صلاحيات الاعتماد', 'قصص المستخدم', 'معايير القبول', 'دعم اختبارات القبول'], note: 'ملخص عام لورش متطلبات ServiceNow.' },
+    },
+    en: ['General Organization for Social Insurance', 'ServiceNow requirements workshops with service owners.',
+      ['Scope and approval authority defined with service owners', 'User stories and acceptance criteria for bilingual services', 'Support for business users through acceptance testing']],
+    ar: ['المؤسسة العامة للتأمينات الاجتماعية', 'ورش متطلبات ServiceNow مع ملّاك الخدمات.',
+      ['تحديد النطاق وصلاحيات الاعتماد مع ملّاك الخدمات', 'قصص مستخدم ومعايير قبول لخدمات ثنائية اللغة', 'دعم مستخدمي الأعمال خلال اختبارات القبول']] },
+];
+
+// Outsourcing contracts. en/ar: [what we provide, second line, description, name shown when the partner is not named]
+const CONTRACTS = [
+  // the partner is not named: the contract forbids using its name or logo without written consent
+  { logo: null, name: null, url: null, active: true,
+    en: ['Senior software engineering', 'Reference available on request', 'Our engineering works inside a Saudi software house on government programmes, on a monthly contract.', 'A Saudi software house'],
+    ar: ['هندسة برمجيات بخبرة عالية', 'المرجع متاح عند الطلب', 'فريقنا الهندسي يعمل ضمن شركة برمجيات سعودية على برامج حكومية، بعقد شهري.', 'شركة برمجيات سعودية'] },
+];

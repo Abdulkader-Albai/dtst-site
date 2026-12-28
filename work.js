@@ -2,8 +2,8 @@
 //
 // WORK entries
 //   id:    short unique name. Also used for the optional image:
-//            shots/<id>.jpg             one tall full-page capture of the site; the screen scrolls through it
-//   shot:  true when that capture exists (shots: '<name>' uses another file; add the extension if it is not .jpg)
+//   shot:  true when the project has a tall full-page capture of the site; the screen scrolls through it
+//   shots: { ar: 'file', en: 'file' } in shots/, the capture of the site in each language (a missing language uses the other one)
 //   brief: for work that is not a public site: figures and a two-column diagram drawn on the screen
 //          (many: [...] names the items in the first column; without it they are numbered from the first figure)
 //   cat:   portals | platforms | analysis | servicenow
@@ -14,17 +14,17 @@
 //   url:   public link, or null
 //   en/ar: [client name, one-line summary, [highlights...]]
 const WORK = [
-  { id: 'hrdf', shot: true, shots: 'hrdf.webp', logo: null, who: 'ak', cat: 'portals', via: 'team', url: 'https://www.hrdf.org.sa',
+  { id: 'hrdf', shot: true, shots: { ar: 'hrdf-ar.webp', en: 'hrdf-en.jpg' }, logo: null, who: 'ak', cat: 'portals', via: 'team', url: 'https://www.hrdf.org.sa',
     en: ['Human Resources Development Fund', 'Development work on the public portal of the national fund.',
       ['Built for heavy traffic', 'System design, deployment and support after launch']],
     ar: ['صندوق تنمية الموارد البشرية (هدف)', 'أعمال تطوير في البوابة العامة للصندوق.',
       ['مبنية لتحمل ضغط الزيارات المرتفع', 'تصميم النظام والنشر والدعم بعد الإطلاق']] },
-  { id: 'vision2030', shot: true, logo: null, who: 'ak', cat: 'portals', via: 'team', url: 'https://www.vision2030.gov.sa',
+  { id: 'vision2030', shot: true, shots: { en: 'vision2030-en.jpg' }, logo: null, who: 'ak', cat: 'portals', via: 'team', url: 'https://www.vision2030.gov.sa',
     en: ['Vision 2030', 'Development work on the public portal of the Kingdom\'s national vision.',
       ['Built to Digital Government Authority standards', 'Public-facing portal']],
     ar: ['رؤية السعودية 2030', 'أعمال تطوير في البوابة العامة لرؤية المملكة.',
       ['مبنية وفق معايير هيئة الحكومة الرقمية', 'بوابة موجهة للعموم']] },
-  { id: 'redsea', shot: true, shots: 'redsea.webp', logo: null, who: 'ak', cat: 'portals', via: 'team', url: 'https://redseasustainability.gov.sa',
+  { id: 'redsea', shot: true, shots: { ar: 'redsea-ar.webp', en: 'redsea-en.jpg' }, logo: null, who: 'ak', cat: 'portals', via: 'team', url: 'https://redseasustainability.gov.sa',
     en: ['Red Sea Sustainability', 'Development of a public portal presenting sustainability work on the Red Sea.',
       ['Built to Digital Government Authority standards', 'Public-facing portal']],
     ar: ['استدامة البحر الأحمر', 'تطوير بوابة عامة تعرض أعمال الاستدامة في البحر الأحمر.',

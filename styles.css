@@ -94,10 +94,24 @@ html[dir="rtl"] .btn:hover .arr, html[dir="rtl"] .tlink:hover .arr { transform: 
 .logo__name span { font: 500 9.6px/1.2 "Sora", sans-serif; letter-spacing: .01em; }
 html[dir="rtl"] .logo { flex-direction: row-reverse; }
 html[dir="rtl"] .logo__name { align-items: flex-end; }
-@media (max-width: 700px) { .logo .logo__full { display: block; } .logo .logo__mark, .logo__name { display: none; } }
+@media (max-width: 700px) {
+  .logo .logo__full { display: block; } .logo .logo__mark, .logo__name { display: none; }
+  /* Arabic keeps the mark with the Arabic name in place of the Latin DTST wordmark */
+  html[lang="ar"] .logo .logo__full, html[lang="ar"] .logo__name span { display: none; }
+  html[lang="ar"] .logo { gap: 7px; }
+  html[lang="ar"] .logo .logo__mark { display: block; height: 30px; flex: none; }
+  html[lang="ar"] .logo__name { display: flex; white-space: normal; width: 96px; }
+  html[lang="ar"] .logo__name b { font-size: 11.5px; line-height: 1.4; }
+  html[lang="ar"] .nav__in { gap: 8px; }
+  html[lang="ar"] .nav__act { gap: 6px; }
+}
+.foot__logo .logo__mark, html[lang="ar"] .foot__logo .logo__full { display: none; }
+html[lang="ar"] .foot__logo .logo__mark { display: block; }
 .mk { color: var(--mark); }
 .nav__links { display: flex; gap: 32px; font-size: 14.5px; font-weight: 500; color: var(--mute); }
-.nav__links a:hover { color: var(--text); }
+.nav__links a { position: relative; padding: 6px 0; transition: color .2s; }
+.nav__links a:hover, .nav__links a.is-on { color: var(--mark); }
+.nav__links a.is-on::after { content: ""; position: absolute; inset: auto 0 0 0; height: 2px; background: var(--mark); }
 .nav__act { display: flex; align-items: center; gap: 10px; }
 .lang, .theme { background: none; border: 1px solid var(--line2); border-radius: var(--r); height: 40px; padding: 0 13px; font: 600 13.5px var(--sans); color: var(--text); cursor: pointer; display: grid; place-items: center; }
 .lang:hover, .theme:hover { border-color: var(--mark); }

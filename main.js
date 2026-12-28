@@ -37,7 +37,8 @@ const cover = (w, name) => `<div class="cover">${ARCS}<span class="cover__logo">
 
 // ---- Project showcase: a list of projects and a screen that shows the selected one ----
 let cat = 'all', sel = WORK[0].id;
-const shotSrc = w => { const n = w.shots || w.id; return 'shots/' + (n.includes('.') ? n : n + '.jpg'); };
+// the capture of the site in the visitor's language, or the other language when there is only one
+const shotSrc = w => 'shots/' + (w.shots[lang] || w.shots.en || w.shots.ar);
 // Work that is not a public site: the screen shows its figures and a before/after diagram
 function brief(w, name) {
   const b = w.brief[lang];
@@ -153,7 +154,7 @@ nodes.forEach(n => {
   const k = n.dataset.i18n || n.dataset.i18nHtml;
   if (!(k in EN)) EN[k] = n.dataset.i18nHtml ? n.innerHTML : n.textContent;
 });
-const TITLE = { en: document.title, ar: 'DTST | برمجيات بمعايير حكومية، يبنيها من تلتقي بهم' };
+const TITLE = { en: document.title, ar: 'حلول التحول الرقمي للتقنيات | برمجيات بمعايير حكومية، يبنيها من تلتقي بهم' };
 
 function setLang(l, save = true) {
   lang = l;
@@ -277,7 +278,8 @@ $('#form').addEventListener('submit', e => {
   const stages = $$('.flow__stage', flow), DUR = [4400, 4200, 3800, 4800, 4600, 7000], LAST = DUR.length - 1;
   const TITLES = ['01  analysis', '02  wireframe', '03  design', '04  prototype', '05  build'];
   // each loop ends on a different site our team worked on
-  const SITES = [['shots/vision2030.jpg', 'vision2030.gov.sa'], ['shots/hrdf.webp', 'hrdf.org.sa'], ['shots/redsea.webp', 'redseasustainability.gov.sa']];
+  const SITES = ['vision2030', 'hrdf', 'redsea'].map(id => WORK.find(w => w.id === id));
+  const setShot = () => { shot.src = shotSrc(SITES[site]); };
   const fxBtn = $('#fxBtn'), shot = $('#flowShot');
   let s = 0, site = 0, timer = 0;
   // stopped by the visitor with the hero button, or by their reduce-motion setting
@@ -292,18 +294,19 @@ $('#form').addEventListener('submit', e => {
     flow.dataset.stage = n;
     flow.style.setProperty('--dur', DUR[n] + 'ms');
     stages.forEach((el, i) => el.classList.toggle('is-on', i === n));
-    $('#flowTitle').textContent = n === LAST ? SITES[site][1] : TITLES[n];
+    $('#flowTitle').textContent = n === LAST ? host(SITES[site].url) : TITLES[n];
     mark();
     clearTimeout(timer);
     if (!still) timer = setTimeout(next, DUR[n]);
   }
   function next() {
-    if (s === LAST) { site = (site + 1) % SITES.length; shot.src = SITES[site][0]; }
+    if (s === LAST) { site = (site + 1) % SITES.length; setShot(); }
     show((s + 1) % DUR.length);
   }
   window.renderFlow = () => {
     $('#flowSteps').innerHTML = UI[lang].flow.map((t, i) => `<li><button type="button" data-s="${i}"><b>0${i + 1}</b>${t}</button></li>`).join('');
     mark();
+    setShot();
   };
   $('#flowSteps').addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -319,7 +322,6 @@ $('#form').addEventListener('submit', e => {
     else timer = setTimeout(next, DUR[s] / 2);
   });
 
-  shot.src = SITES[0][0];
   fxBtn.setAttribute('aria-pressed', still);
   renderFlow();
   // when motion is off from the start, show the finished, deployed stage
@@ -332,5 +334,17 @@ const io = new IntersectionObserver(es => es.forEach(en => {
   if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
 }), { threshold: 0.1 });
 $$('.head, .svc article, .offers article, .steps li, .team article, .why article, .contracts').forEach(el => { el.classList.add('rv'); io.observe(el); });
+
+// ---- Menu: mark the section the visitor is in ---------------------------------
+const navA = $$('#navLinks a'), navSec = navA.map(a => $(a.getAttribute('href')));
+function spy() {
+  const y = innerHeight * .35;
+  let on = -1;
+  navSec.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) on = i; });
+  navA.forEach((a, i) => { a.classList.toggle('is-on', i === on); i === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+}
+addEventListener('scroll', spy, { passive: true });
+addEventListener('resize', spy);
+spy();
 
 $('#year').textContent = new Date().getFullYear();

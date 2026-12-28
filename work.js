@@ -19,7 +19,7 @@ const WORK = [
       ['Built for heavy traffic', 'System design, deployment and support after launch']],
     ar: ['صندوق تنمية الموارد البشرية (هدف)', 'أعمال تطوير في البوابة العامة للصندوق.',
       ['مبنية لتحمل ضغط الزيارات المرتفع', 'تصميم النظام والنشر والدعم بعد الإطلاق']] },
-  { id: 'vision2030', shot: true, shots: { en: 'vision2030-en.jpg' }, logo: null, who: 'ak', cat: 'portals', via: 'team', url: 'https://www.vision2030.gov.sa',
+  { id: 'vision2030', shot: true, shots: { ar: 'vision2030-ar.jpg', en: 'vision2030-en.jpg' }, logo: null, who: 'ak', cat: 'portals', via: 'team', url: 'https://www.vision2030.gov.sa',
     en: ['Vision 2030', 'Development work on the public portal of the Kingdom\'s national vision.',
       ['Built to Digital Government Authority standards', 'Public-facing portal']],
     ar: ['رؤية السعودية 2030', 'أعمال تطوير في البوابة العامة لرؤية المملكة.',

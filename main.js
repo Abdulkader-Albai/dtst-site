@@ -276,7 +276,27 @@ $('#form').addEventListener('submit', e => {
   const flow = $('#flow');
   if (!flow) return;
   const stages = $$('.flow__stage', flow), DUR = [4400, 4200, 3800, 4800, 4600, 7000], LAST = DUR.length - 1;
-  const TITLES = ['01  analysis', '02  wireframe', '03  design', '04  prototype', '05  build'];
+  const TITLES = {
+    en: ['01  analysis', '02  wireframe', '03  design', '04  prototype', '05  build'],
+    ar: ['01  التحليل', '02  المخطط الأولي', '03  التصميم', '04  النموذج التفاعلي', '05  البناء'],
+  };
+  // the words drawn inside the animation, in the page language
+  const FT = {
+    en: { req: 'requirements', map: 'process map', home: 'home', form: 'request form', done: 'confirmation', proto: '✓ clickable prototype approved before build', build: '✓ build     ✓ tests     ✓ accessibility', live: 'live' },
+    ar: { req: 'المتطلبات', map: 'خريطة الإجراءات', home: 'الرئيسية', form: 'نموذج الطلب', done: 'التأكيد', proto: '✓ نموذج تفاعلي معتمد قبل البناء', build: '✓ البناء     ✓ الاختبارات     ✓ سهولة الوصول', live: 'مباشر' },
+  };
+  const setTitle = () => { $('#flowTitle').textContent = s === LAST ? host(SITES[site].url) : TITLES[lang][s]; };
+  function setWords() {
+    const ar = lang === 'ar';
+    $$('[data-ft]', flow).forEach(el => {
+      el.textContent = FT[lang][el.dataset.ft];
+      if (!el.dataset.xAr) return;
+      // Arabic labels start from the right edge of the box they name
+      if (!el.dataset.xEn) el.dataset.xEn = el.getAttribute('x');
+      el.setAttribute('x', ar ? el.dataset.xAr : el.dataset.xEn);
+      el.setAttribute('direction', ar ? 'rtl' : 'ltr');
+    });
+  }
   // each loop ends on a different site our team worked on
   const SITES = ['vision2030', 'hrdf', 'redsea'].map(id => WORK.find(w => w.id === id));
   const setShot = () => { shot.src = shotSrc(SITES[site]); };
@@ -294,7 +314,7 @@ $('#form').addEventListener('submit', e => {
     flow.dataset.stage = n;
     flow.style.setProperty('--dur', DUR[n] + 'ms');
     stages.forEach((el, i) => el.classList.toggle('is-on', i === n));
-    $('#flowTitle').textContent = n === LAST ? host(SITES[site].url) : TITLES[n];
+    setTitle();
     mark();
     clearTimeout(timer);
     if (!still) timer = setTimeout(next, DUR[n]);
@@ -307,6 +327,8 @@ $('#form').addEventListener('submit', e => {
     $('#flowSteps').innerHTML = UI[lang].flow.map((t, i) => `<li><button type="button" data-s="${i}"><b>0${i + 1}</b>${t}</button></li>`).join('');
     mark();
     setShot();
+    setWords();
+    setTitle();
   };
   $('#flowSteps').addEventListener('click', e => {
     const b = e.target.closest('button');

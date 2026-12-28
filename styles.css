@@ -150,6 +150,8 @@ html[dir="rtl"] .hero, html[dir="rtl"] .sec--ink { --arcs: url("data:image/svg+x
 .flow__stage { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
 .flow__stage.is-on { opacity: 1; visibility: visible; }
 .flow text { font: 500 10.5px var(--mono); fill: var(--mute); }
+html[lang="ar"] .flow text, html[lang="ar"] .flow__title, html[lang="ar"] .flow__live { font-family: "IBM Plex Sans Arabic", var(--mono); }
+html[lang="ar"] .flow text[data-ft] { font-size: 11.5px; }
 .flow .ln { fill: none; stroke: var(--mark); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .flow .ln.w { stroke: #fff; }
 .flow .ln.dim { stroke: rgba(143, 165, 255, .55); stroke-width: 1; }

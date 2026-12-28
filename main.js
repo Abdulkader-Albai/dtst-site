@@ -154,7 +154,7 @@ nodes.forEach(n => {
   const k = n.dataset.i18n || n.dataset.i18nHtml;
   if (!(k in EN)) EN[k] = n.dataset.i18nHtml ? n.innerHTML : n.textContent;
 });
-const TITLE = { en: document.title, ar: 'حلول التحول الرقمي للتقنيات | برمجيات بمعايير حكومية، يبنيها من تلتقي بهم' };
+const TITLE = { en: document.title, ar: 'حلول التحول الرقمي للتقنيات | 17 عامًا في خدمة التحول الرقمي الحكومي' };
 
 function setLang(l, save = true) {
   lang = l;

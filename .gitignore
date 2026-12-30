@@ -4,3 +4,5 @@ logos.html
 hero-ideas.html
 logos/
 .claude/
+# internal documents with personal data: never publish
+payslip/
